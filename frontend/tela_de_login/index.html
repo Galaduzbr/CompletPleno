@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Complet Pleno</title>
+    
+    <link rel="stylesheet" href="../app/output.css">
+    
+    <link rel="stylesheet" href="../app/main.css">
+    
+    <link rel="stylesheet" href="../app/module.css">
+    
+    <link rel="stylesheet" href="./assets/login_animation.css">
+
+    </head>
+
+<body class="h-full login-body flex items-center justify-center p-4">
+    
+    <div class="glass-panel w-full max-w-md p-8 rounded-2xl">
+        <div class="text-center mb-8">
+            <img src="./assets/logo_transparente.png" alt="Logo" class="h-12 mx-auto mb-4"/>
+        </div>
+        <form id="login-form">
+            <div class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-slate-300 mb-2">Usuário</label>
+                    <input type="text" id="username" name="username" class="form-input" placeholder="admin" required>
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-300 mb-2">Senha</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="1234" required>
+                </div>
+            </div>
+            <div id="error-message" class="text-red-400 text-center h-6 mt-4"></div>
+            <div class="mt-6">
+                <button type="submit" class="btn btn-primary w-full">Entrar no Sistema</button>
+            </div>
+        </form>
+    </div>
+    
+    <script src="./assets/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* Arquivo: frontend/tela_de_login/assets/login_animation.css (CORRIGIDO) */
+/* (Versão com mais "cor" e gradiente mais rico) */
+
+.login-body {
+    background-color: #12121e; /* Cor de fallback */
+    
+    /* --- INÍCIO DA CORREÇÃO (Gradiente com Cor) --- */
+    /*
+      Este é um gradiente mais rico, inspirado nas cores da logo
+      (Laranja, Rosa, Roxo).
+    */
+    background: linear-gradient(
+        135deg, 
+        #0f0c29, /* Azul/Preto (Fundo) */
+        #e056fd, /* Roxo/Rosa (Cor Primária) */
+        #f97316, /* Laranja (Cor da Logo) */
+        #3d1a4e  /* Roxo Escuro (Fundo) */
+    );
+    /* --- FIM DA CORREÇÃO --- */
+    
+    /* Define o tamanho do "canvas" do gradiente.
+      400% significa que ele é 4x maior que a tela, 
+      para que possamos movê-lo.
+    */
+    background-size: 400% 400%;
+    
+    /* A mágica da animação:
+      - Nome: gradientMovement
+      - Duração: 15 segundos (para ser suave)
+      - "ease": Começa e termina devagar
+      - "infinite": Fica em loop
+    */
+    animation: gradientMovement 15s ease infinite;
+}
+
+/* Define o "movimento" (Keyframes) */
+@keyframes gradientMovement {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}

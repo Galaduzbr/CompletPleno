@@ -1,0 +1,67 @@
+<!-- Arquivo: frontend/modules/erp/index.html (OTIMIZADO) -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>ERP - Controle de Vendas</title>
+    
+    <!-- --- INÍCIO DA OTIMIZAÇÃO (Tailwind Offline) --- -->
+    <link rel="stylesheet" href="../../app/main.css">
+    <link rel="stylesheet" href="../../app/module.css">
+    <!-- Removido o CDN do Tailwind (T55) -->
+    <!-- Adicionado o CSS compilado (T103) -->
+    <link rel="stylesheet" href="../../app/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- --- FIM DA OTIMIZAÇÃO --- -->
+
+</head>
+<body class="bg-transparent text-slate-200 p-6">
+
+    <!-- (HTML do T55 mantido) -->
+    <div class="max-w-7xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-white">ERP - Relatório de Vendas</h1>
+        </div>
+
+        <div class="mb-4 p-4 bg-slate-800 rounded-lg shadow-lg">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <input type="text" id="search-vendedor" placeholder="Buscar por Vendedor..." class="form-input">
+                <input type="text" id="search-empresa" placeholder="Buscar por Empresa..." class="form-input">
+                <select id="filter-status" class="form-input">
+                    <option value="">Todos os Status</option>
+                    <option value="Pago">Pago</option>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Atrasado">Atrasado</option>
+                </select>
+                <button id="apply-filters-btn" class="btn btn-secondary">
+                    <i class="fas fa-filter mr-2"></i>Filtrar
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-slate-800 rounded-lg shadow-lg overflow-hidden">
+            <table class="min-w-full">
+                <thead class="bg-slate-700/50">
+                    <tr>
+                        <th class="p-4 text-left text-sm font-semibold text-slate-300 uppercase">ID Fatura</th>
+                        <th class="p-4 text-left text-sm font-semibold text-slate-300 uppercase">Vendedor (Usuário)</th>
+                        <th class="p-4 text-left text-sm font-semibold text-slate-300 uppercase">Empresa (Cliente)</th>
+                        <th class="p-4 text-left text-sm font-semibold text-slate-300 uppercase">Valor (R$)</th>
+                        <th class="p-4 text-left text-sm font-semibold text-slate-300 uppercase">Status</th>
+                        <th class="p-4 text-left text-sm font-semibold text-slate-300 uppercase">Vencimento</th>
+                    </tr>
+                </thead>
+                <tbody id="report-table-body" class="divide-y divide-slate-700">
+                    <tr>
+                        <td colspan="6" class="p-6 text-center text-slate-400">
+                            <i class="fas fa-spinner fa-spin mr-2"></i>Carregando relatório...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="./module-erp.js"></script>
+</body>
+</html>

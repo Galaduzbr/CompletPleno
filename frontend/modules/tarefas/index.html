@@ -1,0 +1,108 @@
+<!-- Arquivo: frontend/modules/tarefas/index.html (OTIMIZADO) -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadro Kanban de Tarefas</title>
+    
+    <!-- --- INÍCIO DA OTIMIZAÇÃO (Tailwind Offline) --- -->
+    <link rel="stylesheet" href="../../app/main.css">
+    <!-- O T97 provou que o module.css está em /assets/ -->
+    <link rel="stylesheet" href="../assets/module.css">
+    <!-- Removido o CDN do Tailwind (T54) -->
+    <!-- Adicionado o CSS compilado (T103) -->
+    <link rel="stylesheet" href="../../app/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- --- FIM DA OTIMIZAÇÃO --- -->
+    
+    <style>
+        /* (Estilos do T54/T97 mantidos) */
+        .kanban-tasks { 
+            min-height: 300px; 
+            padding: 8px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.1); 
+        }
+        .kanban-card {
+            background-color: var(--color-bg-light);
+            padding: 12px; border-radius: 8px;
+            border-left: 4px solid var(--color-primary-accent);
+            margin-bottom: 12px; cursor: grab;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .kanban-card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.2); transform: translateY(-2px); }
+        .kanban-card h4 { font-weight: 600; color: var(--color-text-primary); }
+        .kanban-card p { font-size: 0.9rem; color: var(--color-text-secondary); margin-top: 4px; }
+        .kanban-card .alarme { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 8px; }
+    </style>
+</head>
+<body class="p-6">
+
+    <!-- (HTML do T97 mantido) -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-white">Quadro Kanban de Tarefas</h1>
+        <button id="add-tarefa-btn" class="btn btn-primary">
+            <i class="fas fa-plus mr-2"></i> Nova Tarefa
+        </button>
+    </div>
+
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel p-4 rounded-lg">
+                <h2 class="text-xl font-semibold text-white mb-4 p-2">A Fazer</h2>
+                <div class="kanban-tasks" data-status="A Fazer" id="col-a-fazer">
+                </div>
+            </div>
+            <div class="glass-panel p-4 rounded-lg">
+                <h2 class="text-xl font-semibold text-white mb-4 p-2">Em Progresso</h2>
+                <div class="kanban-tasks" data-status="Em Progresso" id="col-em-progresso">
+                </div>
+            </div>
+            <div class="glass-panel p-4 rounded-lg">
+                <h2 class="text-xl font-semibold text-white mb-4 p-2">Concluído</h2>
+                <div class="kanban-tasks" data-status="Concluído" id="col-concluido">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal (HTML do T97 mantido) -->
+    <div class="modal-overlay hidden" id="tarefa-modal">
+        <div class="glass-panel" style="width: 90%; max-width: 500px; padding: 24px; border-radius: 12px;">
+            <h2 id="modal-title" class="text-2xl font-bold text-white mb-6">Nova Tarefa</h2>
+            <form id="tarefa-form" class="space-y-4">
+                <input type="hidden" name="id">
+                <div>
+                    <label for="modal-titulo" class="block text-sm font-medium text-slate-300 mb-2">Título</label>
+                    <input type="text" name="titulo" id="modal-titulo" class="form-input" required>
+                </div>
+                <div>
+                    <label for="modal-descricao" class="block text-sm font-medium text-slate-300 mb-2">Descrição</label>
+                    <textarea name="descricao" id="modal-descricao" rows="3" class="form-input"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="modal-status" class="block text-sm font-medium text-slate-300 mb-2">Status</label>
+                        <select name="status" id="modal-status" class="form-input">
+                            <option value="A Fazer">A Fazer</option>
+                            <option value="Em Progresso">Em Progresso</option>
+                            <option value="Concluído">Concluído</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="modal-alarme" class="block text-sm font-medium text-slate-300 mb-2">Data/Hora Alarme</label>
+                        <input type="datetime-local" name="data_alarme" id="modal-alarme" class="form-input">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-4 pt-4">
+                    <button type="button" id="cancel-tarefa-btn" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Tarefa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./module-tarefas.js"></script>
+</body>
+</html>

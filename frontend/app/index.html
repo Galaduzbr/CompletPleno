@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="app-shell">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complet Pleno</title>
+    
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="module.css">
+    <link rel="stylesheet" href="output.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="h-full">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <img src="../tela_de_login/assets/logo_transparente.png" alt="Complet Pleno Logo">
+            </a>
+        </div>
+        
+        <nav class="sidebar-nav" id="main-nav">
+            <ul>
+                <li class="nav-item active">
+                    <a href="#" class="nav-link" data-module="dashboard">
+                        <i class="fas fa-home"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-module="produtos">
+                        <i class="fas fa-box"></i><span>Produtos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-module="sac">
+                        <i class="fas fa-headset"></i><span>SAC</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-module="crm">
+                        <i class="fas fa-users"></i><span>CRM</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-module="financeiro">
+                        <i class="fas fa-dollar-sign"></i><span>Financeiro</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-module="tarefas">
+                        <i class="fas fa-tasks"></i><span>Tarefas</span>
+                    </a>
+                </li>
+                </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="nav-item">
+                <a href="#" class="nav-link" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i><span>Sair do Sistema</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <iframe id="module-iframe" src="" frameborder="0"></iframe>
+    </main>
+
+    <button class="assistant-toggle-btn" id="assistant-toggle-btn">
+        <i class="fas fa-brain"></i>
+    </button>
+    <div class="assistant-panel" id="assistant-panel">
+        <div class="assistant-header">
+            <h4>Assistente IA</h4>
+            <button class="assistant-close" id="assistant-close-btn">&times;</button>
+        </div>
+        <div class="assistant-messages" id="assistant-messages">
+            </div>
+        <form id="assistant-form">
+            <input type="text" id="assistant-input" class="assistant-input" placeholder="Pergunte algo...">
+        </form>
+    </div>
+
+    <div id="toast-notification" class="toast-notification">
+        Mensagem de teste.
+    </div>
+
+    <script src="app.js"></script>
+    <script src="assistant.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!-- Arquivo: frontend/modules/produtos/index.html (OTIMIZADO) -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Módulo de Produtos (Multicalculo)</title>
+    
+    <!-- --- INÍCIO DA OTIMIZAÇÃO (Tailwind Offline) --- -->
+    <link rel="stylesheet" href="../../app/main.css">
+    <!-- O T97 provou que o module.css está em /assets/ -->
+    <link rel="stylesheet" href="../assets/module.css">
+    <!-- Removido o CDN do Tailwind (T53) -->
+    <!-- Adicionado o CSS compilado (T103) -->
+    <link rel="stylesheet" href="../../app/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- --- FIM DA OTIMIZAÇÃO --- -->
+
+    <style>
+      /* (Estilos do T53 mantidos) */
+      .modal-overlay { 
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background-color: rgba(0, 0, 0, 0.7); display: flex; align-items: center; justify-content: center;
+        z-index: 2000; opacity: 0; visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+      .modal-overlay.is-open { opacity: 1; visibility: visible; }
+      .glass-panel {
+        background: rgba(40, 43, 60, 0.7); backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .modal-overlay .glass-panel { transform: translateY(-20px); transition: transform 0.3s ease; }
+      .modal-overlay.is-open .glass-panel { transform: translateY(0); }
+    </style>
+</head>
+<body class="p-6"> 
+
+    <!-- (HTML do T53 mantido) -->
+    <h1 class="text-3xl font-bold text-white mb-6">Produtos & Serviços (Multicalculo)</h1>
+
+    <h2 class="text-xl font-bold text-white mb-4">Planos e Benefícios Disponíveis</h2>
+    <div class="overflow-x-auto rounded-lg shadow bg-slate-800 mb-8">
+        <table class="min-w-full text-sm text-left text-slate-300">
+            <thead class="bg-slate-700 text-xs text-slate-400 uppercase">
+                <tr>
+                    <th scope="col" class="p-4">Produto/Serviço</th>
+                    <th scope="col" class="p-4">Descrição</th>
+                    <th scope="col" class="p-4">Mensalidade (R$)</th>
+                    <th scope="col" class="p-4">Ação</th>
+                </tr>
+            </thead>
+            <tbody id="product-list-body">
+                 <tr>
+                    <td colspan="4" class="text-center py-4 text-slate-400">
+                        Carregando produtos da API...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid grid-cols-3 gap-6 items-end">
+        <div class="col-span-2">
+            <h2 class="text-xl font-bold text-white mb-4">Carrinho de Compras</h2>
+            <div class="overflow-x-auto rounded-lg shadow bg-slate-800">
+                <table class="min-w-full text-sm text-left text-slate-300">
+                    <thead class="bg-slate-700 text-xs text-slate-400 uppercase">
+                         <tr>
+                            <th class="p-4">Produto/Serviço</th>
+                            <th class="p-4">Preço (R$)</th>
+                            <th class="p-4">Quantidade</th>
+                            <th class="p-4">Total</th>
+                            <th class="p-4">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-table-body">
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-slate-500">
+                                Carrinho vazio.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-span-1">
+            <div class="bg-slate-800 rounded-lg shadow p-6">
+                <div class="mb-4">
+                    <label for="cliente-select" class="block text-sm font-medium text-slate-300 mb-2">1. Associar a Empresa/Cliente (do CRM)</label>
+                    <select id="cliente-select" class="form-input block w-full">
+                        <option value="">Carregando clientes...</option>
+                        </select>
+                </div>
+                <div class="mb-4">
+                     <label class="block text-xs uppercase text-slate-400">Total Geral</label>
+                     <h3 id="grand-total" class="text-3xl font-bold text-emerald-400">R$ 0,00</h3>
+                </div>
+                <button id="checkout-btn" class="btn btn-primary w-full">
+                    2. Finalizar Compra e Gerar Fatura
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./module-produtos.js"></script>
+</body>
+</html>

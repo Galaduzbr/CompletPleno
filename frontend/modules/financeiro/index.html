@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo Financeiro</title>
+    
+    <link rel="stylesheet" href="../../app/output.css">
+    <link rel="stylesheet" href="../../app/module.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <style>
+        /* Estilo simples para o Modal funcionar */
+        .modal {
+            display: none; /* Oculto por padrão */
+            position: fixed; z-index: 50; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(0,0,0,0.8); /* Fundo escuro */
+            justify-content: center; align-items: center;
+        }
+        .modal.show { display: flex; } /* Classe para mostrar */
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200 p-6">
+
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-white">Financeiro</h1>
+                <p class="text-slate-400">Visão geral de fluxo de caixa e cotações</p>
+            </div>
+            <button id="btn-nova-transacao" class="btn btn-primary hover:scale-105 transition-transform">
+                <i class="fas fa-plus mr-2"></i> Nova Transação
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" id="quotes-container">
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-lg">
+                <div class="flex justify-between items-start">
+                    <div><p class="text-sm text-slate-400 font-medium uppercase">Dólar (USD)</p><h3 class="text-2xl font-bold text-emerald-400 mt-1" id="usd-value">...</h3></div>
+                    <div class="p-3 bg-slate-700/50 rounded-lg text-emerald-400"><i class="fas fa-dollar-sign text-xl"></i></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-4" id="usd-date">Carregando...</p>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-lg">
+                <div class="flex justify-between items-start">
+                    <div><p class="text-sm text-slate-400 font-medium uppercase">Euro (EUR)</p><h3 class="text-2xl font-bold text-blue-400 mt-1" id="eur-value">...</h3></div>
+                    <div class="p-3 bg-slate-700/50 rounded-lg text-blue-400"><i class="fas fa-euro-sign text-xl"></i></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-4" id="eur-date">Carregando...</p>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-lg">
+                <div class="flex justify-between items-start">
+                    <div><p class="text-sm text-slate-400 font-medium uppercase">Bitcoin (BTC)</p><h3 class="text-2xl font-bold text-yellow-400 mt-1" id="btc-value">...</h3></div>
+                    <div class="p-3 bg-slate-700/50 rounded-lg text-yellow-400"><i class="fab fa-bitcoin text-xl"></i></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-4" id="btc-date">Carregando...</p>
+            </div>
+        </div>
+
+        <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-lg mb-8">
+            <h3 class="text-lg font-semibold text-white mb-6">Fluxo de Caixa (Anual)</h3>
+            <div id="finance-chart" class="w-full h-96"></div>
+        </div>
+    </div>
+
+    <div id="modal-transacao" class="modal">
+        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 shadow-2xl w-full max-w-md relative transform transition-all scale-100">
+            <button id="btn-fechar-modal" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <h2 class="text-2xl font-bold text-white mb-6">Nova Transação</h2>
+            
+            <form id="form-transacao" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Descrição</label>
+                    <input type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:border-purple-500 focus:outline-none" placeholder="Ex: Venda de Produto" required>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">Valor (R$)</label>
+                        <input type="number" step="0.01" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:border-purple-500 focus:outline-none" placeholder="0.00" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">Tipo</label>
+                        <select class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:border-purple-500 focus:outline-none">
+                            <option value="receita">Receita (+)</option>
+                            <option value="despesa">Despesa (-)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Data</label>
+                    <input type="date" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:border-purple-500 focus:outline-none" required>
+                </div>
+
+                <button type="submit" class="w-full btn btn-primary mt-4 py-3 font-bold text-lg">
+                    Salvar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- Lógica do Modal ---
+        const modal = document.getElementById('modal-transacao');
+        const btnAbrir = document.getElementById('btn-nova-transacao');
+        const btnFechar = document.getElementById('btn-fechar-modal');
+        const form = document.getElementById('form-transacao');
+
+        // Abrir Modal
+        btnAbrir.addEventListener('click', () => {
+            modal.classList.add('show');
+            // Tenta definir a data de hoje automaticamente
+            const hoje = new Date().toISOString().split('T')[0];
+            form.querySelector('input[type="date"]').value = hoje;
+        });
+
+        // Fechar Modal
+        btnFechar.addEventListener('click', () => modal.classList.remove('show'));
+        
+        // Fechar clicando fora
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('show');
+        });
+
+        // Salvar Transação (Simulação Visual)
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Aqui viria a chamada para a API do Backend salvar no banco
+            // Por enquanto, vamos fechar o modal e mostrar sucesso
+            
+            modal.classList.remove('show');
+            form.reset();
+            
+            // Usa o sistema de Toast do app principal
+            if (window.parent && window.parent.showToast) {
+                window.parent.showToast("Transação salva com sucesso!", "success");
+            } else {
+                alert("Transação salva!");
+            }
+        });
+
+        // --- Cotações e Gráficos (Código anterior mantido) ---
+        async function fetchQuotes() {
+            try {
+                const response = await fetch('https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,BTC-BRL');
+                const data = await response.json();
+                document.getElementById('usd-value').innerText = `R$ ${parseFloat(data.USDBRL.bid).toFixed(2)}`;
+                document.getElementById('usd-date').innerText = `Atualizado: ${data.USDBRL.create_date}`;
+                document.getElementById('eur-value').innerText = `R$ ${parseFloat(data.EURBRL.bid).toFixed(2)}`;
+                document.getElementById('eur-date').innerText = `Atualizado: ${data.EURBRL.create_date}`;
+                document.getElementById('btc-value').innerText = `R$ ${parseFloat(data.BTCBRL.bid).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                document.getElementById('btc-date').innerText = `Atualizado: ${data.BTCBRL.create_date}`;
+            } catch (error) { console.error(error); }
+        }
+
+        function renderChart() {
+            const options = {
+                series: [{ name: 'Receitas', data: [31, 40, 28, 51, 42, 109, 100] }, { name: 'Despesas', data: [11, 32, 45, 32, 34, 52, 41] }],
+                chart: { height: 350, type: 'area', toolbar: { show: false }, background: 'transparent' },
+                dataLabels: { enabled: false },
+                stroke: { curve: 'smooth', width: 2 },
+                xaxis: { categories: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul"], labels: { style: { colors: '#9ca3af' } } },
+                yaxis: { labels: { style: { colors: '#9ca3af' } } },
+                colors: ['#e056fd', '#3498db'],
+                fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.7, opacityTo: 0.3 } },
+                grid: { borderColor: '#334155' },
+                theme: { mode: 'dark' }
+            };
+            const chart = new ApexCharts(document.querySelector("#finance-chart"), options);
+            chart.render();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchQuotes();
+            renderChart();
+        });
+    </script>
+</body>
+</html>

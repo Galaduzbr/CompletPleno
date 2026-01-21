@@ -1,0 +1,103 @@
+<!-- Arquivo: frontend/modules/sac/index.html (OTIMIZADO) -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>SAC - Abertura de Chamado</title>
+    
+    <!-- --- INÍCIO DA OTIMIZAÇÃO (Tailwind Offline) --- -->
+    <link rel="stylesheet" href="../../app/main.css">
+    <!-- O T97 provou que o module.css está em /assets/ -->
+    <link rel="stylesheet" href="../assets/module.css">
+    <!-- Removido o CDN do Tailwind (T55) -->
+    <!-- Adicionado o CSS compilado (T103) -->
+    <link rel="stylesheet" href="../../app/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- --- FIM DA OTIMIZAÇÃO --- -->
+
+</head>
+<body class="bg-transparent text-slate-200 p-6">
+
+    <!-- (HTML do T55 mantido) -->
+    <div class="max-w-7xl mx-auto space-y-6"> 
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-slate-800 rounded-lg shadow-lg p-6 flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-semibold text-white mb-2">Tickets Ativos</h2>
+                    <p class="text-slate-400">Aguardando atendimento ou em progresso</p>
+                </div>
+                <div id="dashboard-placeholder" class="text-right">
+                    <p class="text-6xl font-bold text-yellow-400">...</p> 
+                </div>
+            </div>
+            <div class="bg-slate-800 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center">
+                <h2 class="text-xl font-semibold text-white mb-2">Relógio</h2>
+                <div id="relogio-placeholder" class="text-4xl font-bold text-slate-300">
+                    --:--:--
+                </div>
+                <div id="data-placeholder" class="text-lg text-slate-400 mt-1">
+                    --/--/----
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h1 class="text-3xl font-bold text-white mb-6">SAC - Abertura de Novo Ticket</h1>
+            <div class="bg-slate-800 rounded-lg shadow-lg p-6 md:p-8">
+                <form id="sac-ticket-form">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+                        <div class="md:col-span-2">
+                            <label for="sac-assunto" class="block text-sm font-medium text-slate-300 mb-2">Assunto (Título do Ticket)</label>
+                            <input type="text" id="sac-assunto" name="assunto" class="form-input" placeholder="Ex: Problema com Nota Fiscal" required>
+                        </div>
+                        <div>
+                            <label for="sac-cliente" class="block text-sm font-medium text-slate-300 mb-2">Cliente (Empresa)</label>
+                            <select id="sac-cliente" name="empresa_id" class="form-input" required>
+                                <option value="">Selecione o Cliente...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="sac-atendente" class="block text-sm font-medium text-slate-300 mb-2">Atribuir para (Atendente)</label>
+                            <select id="sac-atendente" name="owner_id" class="form-input" required>
+                                <option value="">Atribuir a um atendente...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="sac-alarme" class="block text-sm font-medium text-slate-300 mb-2">Data/Hora do Alarme</Vabel>
+                            <input type="datetime-local" id="sac-alarme" name="data_alarme" class="form-input">
+                        </div>
+                        <div>
+                            <label for="sac-prioridade" class="block text-sm font-medium text-slate-300 mb-2">Prioridade</dlabel>
+                            <select id="sac-prioridade" name="prioridade" class="form-input">
+                                <option value="Baixa">Baixa</option>
+                                <option value="Media">Média</option>
+                                <option value="Alta">Alta</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                             <label for="sac-status" class="block text-sm font-medium text-slate-300 mb-2">Status Inicial</label>
+                            <select id="sac-status" name="status" class="form-input">
+                                <option value="A Fazer">A Fazer</Boption>
+                                <option value="Em Progresso">Em Progresso</option>
+                                <option value="Concluído">Concluído</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="sac-descricao" class="block text-sm font-medium text-slate-300 mb-2">Descrição do Problema</label>
+                            <textarea id="sac-descricao" name="descricao" rows="4" class="form-input" placeholder="Detalhe o problema..."></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-end mt-8 border-t border-slate-700 pt-6">
+                        <button type="submit" class="btn btn-primary w-full md:w-auto">
+                            <i class="fas fa-paper-plane mr-2"></i>Abrir Ticket e Enviar para Tarefas
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="./module-sac.js"></script>
+</body>
+</html>

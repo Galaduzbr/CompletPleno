@@ -1,0 +1,43 @@
+{
+  "name": "complet-pleno-unificado",
+  "version": "1.0.0",
+  "description": "API central para o aplicativo desktop Complet Pleno.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "css:build": "tailwindcss -i ./frontend/app/tailwind.css -o ./frontend/app/output.css --watch"
+  },
+  "author": "Caique",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^31.0.1",
+    "electron-builder": "^24.13.3",
+    "tailwindcss": "^3.4.4"
+  },
+  "build": {
+    "appId": "com.completpleno.app",
+    "productName": "Complet Pleno",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "node_modules/**/*",
+      "preload.js",
+      "tailwind.config.js",
+      "frontend/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend"
+      }
+    ],
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

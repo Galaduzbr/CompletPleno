@@ -1,0 +1,64 @@
+/* (Conteúdo original do Arquivo 9) */
+.form-input {
+    width: 100%; padding: 10px 15px; border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-primary);
+    outline: none; transition: all 0.2s ease;
+}
+.form-input:focus {
+    border-color: var(--color-primary-accent);
+    box-shadow: 0 0 0 2px rgba(224, 86, 253, 0.2);
+}
+.btn {
+    padding: 10px 20px; border-radius: 8px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s ease;
+    display: inline-flex; align-items: center;
+    justify-content: center; border: none;
+}
+.btn-primary { background-color: var(--color-primary-accent); color: #ffffff; }
+.btn-primary:hover { background-color: #d149f3; }
+.btn-secondary {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+}
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--color-primary-accent);
+}
+.btn-danger { background-color: #ef4444; color: #ffffff; }
+.btn-danger:hover { background-color: #dc2626; }
+.btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); display: flex;
+    align-items: center; justify-content: center; z-index: 2000;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.is-open { opacity: 1; visibility: visible; }
+.modal-overlay .glass-panel { transform: translateY(-20px); transition: transform 0.3s ease; }
+.modal-overlay.is-open .glass-panel { transform: translateY(0); }
+
+
+/* --- INÍCIO DA CORREÇÃO (O Efeito 'Vidro') --- */
+/*
+  Este é o estilo de "vidro" e "sombra" que
+  estava faltando e que você pediu.
+*/
+.glass-panel {
+    /* (Cor de fundo do painel, usando a variável de cor) */
+    background-color: var(--color-glass, rgba(26, 26, 46, 0.7));
+    
+    /* (A 'mágica' do vidro) */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    
+    /* (A sombra) */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    
+    /* (A borda) */
+    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.1));
+}
+/* --- FIM DA CORREÇÃO --- */
